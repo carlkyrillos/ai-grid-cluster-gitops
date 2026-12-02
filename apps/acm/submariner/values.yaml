@@ -3,6 +3,10 @@ clusterName: ""
 # -- Namespace where the Submariner operator is installed.
 installNamespace: submariner-operator
 # -- Use a load-balancer Service for the Submariner gateways.
-loadBalancerEnable: true
+loadBalancerEnable: false
+# -- Use NAT-T. Off keeps the gateway on the node's private IP in a single VPC.
+nattEnable: false
+# -- Verbose IPSec logging.
+ipSecDebug: false
 # -- Number of gateway replicas.
 gateways: 2
