@@ -356,7 +356,7 @@ spec:
               display: line
               lineWidth: 3
               areaOpacity: 1
-              connectNulls: false
+              connectNulls: true
               stack: all
               showPoints: always
               pointRadius: 6
