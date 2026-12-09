@@ -142,18 +142,4 @@ spec:
     {{- if eq .metadata.name "rhoai" }}
     {{- $_ := set $spec.source "directory" (dict "exclude" "00-managed-cluster-set-binding-grid.yaml") }}
     {{- end }}
-    {{- if eq .metadata.name "console" }}
-    {{- $pin := (index $spec.sources 0).helm.valuesObject.images.console }}
-    {{- $_ := set $pin "repository" "quay.io/ckyrillo/ai-grid-provider-console" }}
-    {{- $_ := set $pin "tag" "" }}
-    {{- $_ := set $pin "digest" "sha256:dfbff92f489c7b0a3db9226e50c0b0988f597920fe4ec967d6784485645642c9" }}
-    {{- else if or (eq .metadata.name "rhoai") (eq .metadata.name "dedicated-hub-root") }}
-    {{- $_ := set $spec.source "repoURL" "https://github.com/carlkyrillos/ai-grid-cluster-gitops.git" }}
-    {{- $_ := set $spec.source "targetRevision" "grid-test-rhai-58492" }}
-    {{- else if eq .metadata.name "ai-grid-o11y" }}
-    {{- range $src := $spec.sources }}{{- if eq (get $src "path") "charts/ai-grid-o11y" }}
-    {{- $_ := set $src "repoURL" "https://github.com/carlkyrillos/ai-grid-cluster-gitops.git" }}
-    {{- $_ := set $src "targetRevision" "grid-test-rhai-58492" }}
-    {{- end }}{{- end }}
-    {{- end }}
     spec: {{ $spec | toJson }}
