@@ -47,8 +47,8 @@ spec:
     spec:
       project: default
       sources:
-        - repoURL: https://github.com/rinaldodev/ai-grid-cluster-gitops.git
-          targetRevision: main
+        - repoURL: '{{ if eq .name "rpjr-aigrid-spoke" }}https://github.com/carlkyrillos/ai-grid-cluster-gitops.git{{ else }}https://github.com/rinaldodev/ai-grid-cluster-gitops.git{{ end }}'
+          targetRevision: '{{ if eq .name "rpjr-aigrid-spoke" }}grid-test-rhai-58492{{ else }}main{{ end }}'
           ref: values
         # Immutable OCI snapshot from the 3.6.0 dev channel.
         - repoURL: oci://ghcr.io/opendatahub-io/odh-gitops/rhai-on-openshift-chart
