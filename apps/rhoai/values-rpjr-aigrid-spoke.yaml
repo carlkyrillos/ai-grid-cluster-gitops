@@ -5,3 +5,5 @@ operator:
         env:
           - name: RELATED_IMAGE_ODH_CORE_BFF_IMAGE
             value: quay.io/ckyrillo/odh-dashboard@sha256:3db3daa17cefd8baf7c19a39a5ea6eb63e0df9b9e36b9b8c1da36554b48cfb42
+          - name: RELATED_IMAGE_ODH_MAAS_CONTROLLER_IMAGE
+            value: quay.io/ckyrillo/models-as-a-service@sha256:2f1482080030b6588051221da0adb4ee8797064bdd28e2fea17bcf3f6d8c793a
